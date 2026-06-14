@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Success</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .success-wrap{min-height:calc(100vh - 120px);display:grid;place-items:center}
+  .success-card{max-width:760px;width:100%;text-align:center;padding:34px}
+  .success-badge{display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg, var(--primary-3), var(--primary-2));box-shadow:0 16px 36px rgba(200,155,60,.25);font-size:38px}
+  .success-title{margin:0 0 10px;font-size:clamp(30px,4vw,46px);line-height:1.05}
+  .success-copy{color:var(--muted);line-height:1.8;margin:0 auto 18px;max-width:58ch}
+  .summary-box{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:left;white-space:pre-wrap;line-height:1.7}
+  .success-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+</style>
+<style>
+/* === Premium Pro Effects === */
+:root {
+  --accent: #c89b3c;
+  --accent-2: #f3d38c;
+  --ink: #111;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  animation: pageFadeIn 700ms ease both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.top-announcement {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, #111, #2a1f0c 45%, #111);
+  color: #fff;
+  padding: 10px 16px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: .2px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.top-announcement .pulse-dot {
+  display:inline-block;
+  width:10px;height:10px;border-radius:50%;
+  background:#4ade80; margin-right:8px;
+  box-shadow: 0 0 0 0 rgba(74,222,128,.55);
+  animation: pulseDot 1.5s infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(74,222,128,.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+}
+
+.hero-pro {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(200,155,60,.22), transparent 34%),
+    radial-gradient(circle at bottom left, rgba(255,255,255,.14), transparent 28%),
+    linear-gradient(135deg, #0c0c0f 0%, #1a1410 48%, #0f0f12 100%);
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,.24);
+}
+
+.hero-pro::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.08) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: shimmer 5.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.badge-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:999px;
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card,
+.card,
+.panel,
+.summary-box,
+.collection-card {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, opacity .28s ease;
+}
+
+.product-card:hover,
+.card:hover,
+.panel:hover,
+.collection-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 56px rgba(0,0,0,.16);
+}
+
+.product-card img,
+.card img,
+.collection-card img {
+  transition: transform .35s ease;
+}
+
+.product-card:hover img,
+.card:hover img,
+.collection-card:hover img {
+  transform: scale(1.06);
+}
+
+.btn,
+button,
+a.btn {
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.btn:hover,
+button:hover,
+a.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1002;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 18px 40px rgba(18,140,126,.28);
+  text-decoration: none;
+}
+
+.floating-whatsapp:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.mobile-sticky {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1001;
+  display: none;
+  gap: 10px;
+}
+
+.mobile-sticky a,
+.mobile-sticky button {
+  flex: 1;
+  padding: 14px 12px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+
+.mobile-sticky .cta {
+  background: linear-gradient(135deg, #c89b3c, #f3d38c);
+  color: #111;
+  border: 0;
+}
+
+.mobile-sticky .secondary {
+  background: rgba(17,17,17,.92);
+  color: #fff;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky { display: flex; }
+  .floating-whatsapp {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    justify-content: center;
+  }
+  .floating-whatsapp .wa-text { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="inner">
+    <div class="brand">Abdullah Accessories</div>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="cart-link">Cart <span class="cart-count" data-cart-count>0</span></a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</div>
+
+<div class="container success-wrap">
+  <section class="panel success-card">
+    <div class="content">
+      <div class="success-badge">✓</div>
+      <h1 class="success-title">Order Confirmed</h1>
+      <p class="success-copy">Thank you for your order. Your WhatsApp summary has been prepared. <strong>Our team will contact you shortly to confirm your order and delivery details.</strong></p>
+      <div class="summary-box" id="orderSummary">Loading order summary...</div>
+      <p class="success-copy" style="margin-top:14px;color:var(--primary-1);font-weight:700">We will contact you shortly on WhatsApp to confirm the order.</p>
+      <div class="success-actions">
+        <a class="btn primary" href="products.html">Continue Shopping</a>
+        <a class="btn dark" href="cart.html">Back to Cart</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="footer">
+  <div class="container footer-inner">
+    <div><strong>Abdullah Accessories</strong><br><small>Elegant accessories for home serving and premium wristwear.</small></div>
+    <div><small>© <span data-copyright-year></span> Abdullah Accessories</small></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const summary = sessionStorage.getItem('last_order_summary') || 'Order Details\n\nYour order summary will appear here after checkout.';
+  document.getElementById('orderSummary').textContent = summary;
+  try { localStorage.removeItem('abdullah_cart_v2'); sessionStorage.removeItem('abdullah_cart_v2'); } catch (e) {}
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const play = () => {
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+        window.setTimeout(() => ctx.close && ctx.close(), 800);
+      };
+      if (document.readyState === 'complete') play();
+      else window.addEventListener('load', play, { once: true });
+    }
+  } catch (e) {}
+  const year = document.querySelector('[data-copyright-year]');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartier Black & Gold Watch</title>
+<link rel="stylesheet" href="styles.css">
+
+<script defer src="app.js"></script>
+<style>
+/* === Premium Pro Effects === */
+:root {
+  --accent: #c89b3c;
+  --accent-2: #f3d38c;
+  --ink: #111;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  animation: pageFadeIn 700ms ease both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.top-announcement {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, #111, #2a1f0c 45%, #111);
+  color: #fff;
+  padding: 10px 16px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: .2px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.top-announcement .pulse-dot {
+  display:inline-block;
+  width:10px;height:10px;border-radius:50%;
+  background:#4ade80; margin-right:8px;
+  box-shadow: 0 0 0 0 rgba(74,222,128,.55);
+  animation: pulseDot 1.5s infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(74,222,128,.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+}
+
+.hero-pro {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(200,155,60,.22), transparent 34%),
+    radial-gradient(circle at bottom left, rgba(255,255,255,.14), transparent 28%),
+    linear-gradient(135deg, #0c0c0f 0%, #1a1410 48%, #0f0f12 100%);
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,.24);
+}
+
+.hero-pro::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.08) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: shimmer 5.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.badge-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:999px;
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card,
+.card,
+.panel,
+.summary-box,
+.collection-card {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, opacity .28s ease;
+}
+
+.product-card:hover,
+.card:hover,
+.panel:hover,
+.collection-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 56px rgba(0,0,0,.16);
+}
+
+.product-card img,
+.card img,
+.collection-card img {
+  transition: transform .35s ease;
+}
+
+.product-card:hover img,
+.card:hover img,
+.collection-card:hover img {
+  transform: scale(1.06);
+}
+
+.btn,
+button,
+a.btn {
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.btn:hover,
+button:hover,
+a.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1002;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 18px 40px rgba(18,140,126,.28);
+  text-decoration: none;
+}
+
+.floating-whatsapp:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.mobile-sticky {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1001;
+  display: none;
+  gap: 10px;
+}
+
+.mobile-sticky a,
+.mobile-sticky button {
+  flex: 1;
+  padding: 14px 12px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+
+.mobile-sticky .cta {
+  background: linear-gradient(135deg, #c89b3c, #f3d38c);
+  color: #111;
+  border: 0;
+}
+
+.mobile-sticky .secondary {
+  background: rgba(17,17,17,.92);
+  color: #fff;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky { display: flex; }
+  .floating-whatsapp {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    justify-content: center;
+  }
+  .floating-whatsapp .wa-text { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="inner">
+    <div class="brand">Abdullah Accessories</div>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="cart-link">Cart <span class="cart-count" data-cart-count>0</span></a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="panel">
+    <div class="product-shell" style="padding:0">
+      <div class="product-figure">
+        <img src="images/cartier-black-gold-watch.png" alt="Cartier Black &amp; Gold Watch">
+      </div>
+      <div class="content">
+        <p class="small" style="margin-top:0">Watch</p>
+        <h1 class="product-name">Cartier Black &amp; Gold Watch</h1>
+        <div class="product-price">Rs. 2,600</div>
+        <p class="desc">Black and gold watch with a premium shine, styled to stand out with class.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="addToCart('watch-cartier')">Add to Cart</button>
+          <button class="btn dark" onclick="window.open('https://wa.me/923224997765?text=' + encodeURIComponent('I want to order: Cartier Black &amp; Gold Watch'),'_blank')">Buy on WhatsApp</button>
+          <a class="btn ghost" href="cart.html">Open Cart</a>
+        </div>
+        <p class="small" style="margin-top:14px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
